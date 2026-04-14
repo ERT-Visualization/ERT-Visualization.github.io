@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERT Array Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Electrical Resistivity Tomography</p>
+        <h1>Interactive ERT array visualizer</h1>
+        <p class="hero-copy">
+          Start with one measurement, then build up to the whole pseudosection:
+          profiling slides one array along the line, sounding changes the spacing, and both create plotted points in pseudosection space.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">Active measurement</p>
+        <div id="measurementSummary" class="measurement-summary"></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="control-panel">
+        <section>
+          <h2>1. Choose Survey Behavior</h2>
+          <label>
+            Array type
+            <select id="arrayType">
+              <option value="wenner">Wenner</option>
+              <option value="dipole-dipole">Dipole-Dipole</option>
+              <option value="schlumberger">Schlumberger</option>
+            </select>
+          </label>
+          <label>
+            Mapping style
+            <select id="sequenceMode">
+              <option value="profiling">Profiling</option>
+              <option value="sounding">Sounding</option>
+            </select>
+          </label>
+          <label>
+            Electrode count
+            <input id="electrodeCount" type="range" min="12" max="36" step="2" value="20">
+            <span id="electrodeCountValue"></span>
+          </label>
+          <label>
+            Array spacing level
+            <input id="maxLevel" type="range" min="1" max="7" step="1" value="2">
+            <span id="maxLevelValue"></span>
+          </label>
+          <label>
+            Sequence step
+            <input id="sequenceIndex" type="range" min="0" max="0" step="1" value="0">
+            <span id="sequenceIndexValue"></span>
+          </label>
+          <p class="control-hint">
+            `Profiling` moves one chosen geometry from left to right. `Sounding` stays near one place and changes the spacing level.
+          </p>
+        </section>
+
+        <section class="legend-card">
+          <h2>Legend</h2>
+          <div class="legend-row"><span class="swatch current"></span> Current electrodes A and B</div>
+          <div class="legend-row"><span class="swatch potential"></span> Potential electrodes M and N</div>
+          <div class="legend-row"><span class="swatch current-line"></span> Current circuit path (I)</div>
+          <div class="legend-row"><span class="swatch potential-line"></span> Potential measurement path (V)</div>
+          <div class="legend-row"><span class="swatch active-point"></span> Active pseudosection point</div>
+          <div class="legend-row"><span class="swatch survey-point"></span> Available survey point</div>
+        </section>
+      </aside>
+
+      <section class="visual-panel">
+        <article class="viz-card">
+          <div class="card-header">
+            <div>
+              <p class="card-kicker">2D line view</p>
+              <h2>2. One Active Measurement</h2>
+            </div>
+            <p id="arrayCaption" class="caption"></p>
+          </div>
+          <svg id="lineSvg" viewBox="0 0 960 280" aria-label="ERT line visualization"></svg>
+        </article>
+
+        <article class="viz-card">
+          <div class="card-header">
+            <div>
+              <p class="card-kicker">Pseudosection</p>
+              <h2>3. Pseudosection And Full Mapping</h2>
+            </div>
+            <p class="caption">Hover a point to inspect one measurement, or use the mapping controls below to replay how profiling or sounding builds the full pseudosection.</p>
+          </div>
+          <svg id="pseudoSvg" viewBox="0 0 960 360" aria-label="ERT pseudosection visualization"></svg>
+          <div class="pseudosection-controls">
+            <button id="walkthroughButton" type="button" class="action-button">Show Full Pseudosection Mapping</button>
+            <div class="pseudo-control-grid">
+              <label>
+                Mapping position
+                <input id="walkthroughPosition" type="range" min="0" max="0" step="1" value="0">
+                <span id="walkthroughPositionValue"></span>
+              </label>
+              <label>
+                Playback speed
+                <select id="playbackSpeed">
+                  <option value="1">1x</option>
+                  <option value="2">2x</option>
+                  <option value="3" selected>3x</option>
+                </select>
+              </label>
+            </div>
+            <p id="walkthroughHint" class="control-hint">
+              Full pseudosection mapping combines both motions: the array shifts laterally and the spacing level changes, so the subsurface gets sampled across the whole triangular pseudosection.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
